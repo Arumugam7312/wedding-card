@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --crimson: #3d0000;
+  --deep-maroon: #1a0000;
+  --gold: #c9a227;
+  --light-gold: #e8c96c;
+  --cream: #fef9e7;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  background: var(--deep-maroon);
+}
+
+/* Petals */
+.petal {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+}
+
+/* Gold divider */
+.gold-divider {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto;
+}
+
+/* Curtain effect */
+.curtain-left, .curtain-right {
+  position: fixed;
+  top: 0;
+  height: 100vh;
+  width: 60px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.curtain-left {
+  left: 0;
+  background: linear-gradient(90deg, #2a0000 0%, transparent 100%);
+}
+
+.curtain-right {
+  right: 0;
+  background: linear-gradient(270deg, #2a0000 0%, transparent 100%);
+}
+
+/* Shimmer text */
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    var(--gold) 0%,
+    var(--light-gold) 30%,
+    #fff 50%,
+    var(--light-gold) 70%,
+    var(--gold) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmerText 4s linear infinite;
+}
+
+@keyframes shimmerText {
+  from { background-position: 200% center; }
+  to { background-position: -200% center; }
+}
+
+/* Section transitions */
+.section-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.section-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RSVP form */
+input, select, textarea {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  color: #fff;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 4px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+input:focus, select:focus {
+  border-color: var(--gold);
+}
+
+select option {
+  background: #3d0000;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--deep-maroon); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* Gold border card */
+.gold-card {
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(10px);
+}
+
+/* Venue map placeholder */
+.map-placeholder {
+  background: linear-gradient(135deg, #2a1a00 0%, #1a0a00 100%);
+  border: 1px solid rgba(201,162,39,0.3);
+}
+
+/* Timeline connector */
+.timeline-line {
+  width: 2px;
+  background: linear-gradient(180deg, var(--gold) 0%, rgba(201,162,39,0.2) 100%);
+}
+
+/* Event card hover */
+.event-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 40px rgba(201, 162, 39, 0.2);
+}
+
+/* Music button */
+.music-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 100;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(201, 162, 39, 0.5);
+  transition: transform 0.3s ease;
+}
+
+.music-btn:hover { transform: scale(1.1); }
+
+.music-btn.playing { animation: pulseGold 2s ease-in-out infinite; }
+
+@keyframes pulseGold {
+  0%, 100% { box-shadow: 0 0 20px rgba(201, 162, 39, 0.4); }
+  50% { box-shadow: 0 0 50px rgba(201, 162, 39, 0.8); }
+}
+
+/* Floating sparkles */
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+.sparkle {
+  animation: sparkle ease-in-out infinite;
+}
